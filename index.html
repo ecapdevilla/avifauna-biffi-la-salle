@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Colegio Biffi La Salle | Avistamiento de Aves - Guía Digital de Avifauna</title>
+    <!-- Font Awesome 6 (Free Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter + Playfair Display para elegancia -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fbf9f4;
+            color: #1e2f2c;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        /* Variables para transiciones y colores naturales */
+        :root {
+            --primary: #2c6e49;
+            --primary-dark: #1f5437;
+            --secondary: #f4c542;
+            --accent: #d98c2b;
+            --light-bg: #fffef7;
+            --card-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.02);
+            --transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        /* scrollbar elegante */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9e2d4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 20px;
+        }
+
+        /* Navbar superior con idiomas */
+        .language-bar {
+            background: #1e2f2c;
+            padding: 0.7rem 2rem;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 1100;
+            backdrop-filter: blur(4px);
+            background: rgba(30, 47, 44, 0.92);
+        }
+        .lang-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,240,0.3);
+            color: #fefae0;
+            font-weight: 500;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+            backdrop-filter: blur(2px);
+        }
+        .lang-btn i {
+            margin-right: 6px;
+        }
+        .lang-btn:hover {
+            background: var(--secondary);
+            color: #1e2f2c;
+            border-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+        .lang-btn.active {
+            background: var(--secondary);
+            color: #1e2f2c;
+            border-color: var(--secondary);
+            font-weight: 600;
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(120deg, #fef5e7 0%, #e9f0e6 100%);
+            padding: 4rem 2rem 3rem;
+            text-align: center;
+            border-bottom: 1px solid #e2dccd;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2c6e49, #4b9b6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 1rem auto 0;
+            color: #2d4a3b;
+            font-weight: 400;
+        }
+        .badge-colegio {
+            display: inline-block;
+            margin-top: 1rem;
+            background: #fff3e0;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--primary-dark);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Filter section */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 2.5rem 1.5rem 1rem;
+        }
+        .filter-btn {
+            background: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            color: #2d4a3b;
+            border: 1px solid #d9d0bc;
+        }
+        .filter-btn i {
+            margin-right: 8px;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Grid de aves - estilo tarjetas premium */
+        .birds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 2rem;
+            padding: 2rem 2rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .bird-card {
+            background: var(--light-bg);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid #ece3d8;
+            backdrop-filter: blur(2px);
+        }
+        .bird-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 40px -18px rgba(0, 0, 0, 0.2);
+            border-color: #cfc6b2;
+        }
+        .card-img {
+            height: 210px;
+            background-size: cover;
+            background-position: center 30%;
+            position: relative;
+            background-color: #d9cfbc;
+        }
+        .bird-badge {
+            position: absolute;
+            bottom: 12px;
+            left: 16px;
+            background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(6px);
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: white;
+            letter-spacing: 0.5px;
+        }
+        .card-content {
+            padding: 1.4rem 1.5rem 1.8rem;
+        }
+        .bird-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1f3d34;
+            margin-bottom: 0.25rem;
+        }
+        .bird-scientific {
+            font-style: italic;
+            font-size: 0.8rem;
+            color: #6f6a5c;
+            margin-bottom: 0.65rem;
+            border-left: 3px solid var(--secondary);
+            padding-left: 8px;
+        }
+        .bird-desc {
+            font-size: 0.9rem;
+            color: #3c4c45;
+            margin: 0.8rem 0;
+            line-height: 1.45;
+        }
+        .bird-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #6e6a5c;
+            border-top: 1px dashed #ece0cf;
+            padding-top: 0.75rem;
+        }
+        .bird-habitat i {
+            color: var(--primary);
+            margin-right: 4px;
+        }
+        .btn-detail {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-detail i {
+            transition: transform 0.2s;
+        }
+        .btn-detail:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Modal moderno */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(20, 30, 25, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+        .modal-content {
+            background: #fffbf2;
+            max-width: 550px;
+            width: 100%;
+            border-radius: 48px;
+            padding: 2rem 2rem 2rem;
+            position: relative;
+            box-shadow: 0 40px 55px rgba(0,0,0,0.3);
+            animation: fadeUp 0.25s ease-out;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: scale(0.97) translateY(15px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #7b6e58;
+            transition: all 0.2s;
+        }
+        .modal-bird-name {
+            font-size: 2rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        .modal-detail-item {
+            margin: 1rem 0;
+            display: flex;
+            gap: 0.75rem;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+        .modal-detail-item strong {
+            min-width: 100px;
+            color: var(--primary-dark);
+        }
+        .badge-modal {
+            background: #eadfcb;
+            padding: 0.2rem 0.7rem;
+            border-radius: 50px;
+        }
+
+        /* footer */
+        .footer {
+            background: #1e2f2c;
+            color: #ded9cb;
+            text-align: center;
+            padding: 1.8rem;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        /* responsive */
+        @media (max-width: 680px) {
+            .hero h1 { font-size: 2.2rem; }
+            .birds-grid { padding: 1.5rem; gap: 1.2rem; }
+            .filter-container { margin: 1.5rem 1rem; }
+        }
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            font-size: 1.2rem;
+            color: #7f7a6a;
+            grid-column: 1 / -1;
+        }
+        .highlight {
+            transition: all 0.2s;
+        }
+    </style>
+</head>
+<body>
+
+<div class="language-bar">
+    <button class="lang-btn active" id="btn-es"><i class="fas fa-language"></i> Español</button>
+    <button class="lang-btn" id="btn-en"><i class="fas fa-globe-americas"></i> English</button>
+    <button class="lang-btn" id="btn-fr"><i class="fas fa-flag-checkered"></i> Français</button>
+</div>
+
+<header class="hero">
+    <h1 id="hero-title">🌿 Avistamiento de Aves · Guía de Avifauna</h1>
+    <p id="hero-subtitle">Explora la biodiversidad del Colegio Biffi La Salle Bilingual School — un santuario para observadores de aves.</p>
+    <div class="badge-colegio"><i class="fas fa-binoculars"></i> <span id="school-badge">Proyecto Naturalista · 42 especies registradas</span></div>
+</header>
+
+<div class="filter-container" id="filterContainer">
+    <button class="filter-btn active" data-filter="all"><i class="fas fa-feather-alt"></i> <span data-key="filter_all">Todos</span></button>
+    <button class="filter-btn" data-filter="bosque"><i class="fas fa-tree"></i> <span data-key="filter_bosque">Bosque</span></button>
+    <button class="filter-btn" data-filter="humedal"><i class="fas fa-water"></i> <span data-key="filter_humedal">Humedal</span></button>
+    <button class="filter-btn" data-filter="jardin"><i class="fas fa-seedling"></i> <span data-key="filter_jardin">Jardín</span></button>
+    <button class="filter-btn" data-filter="estrellas"><i class="fas fa-star"></i> <span data-key="filter_popular">Avistajes frecuentes</span></button>
+</div>
+
+<div class="birds-grid" id="birdsGrid">
+    <!-- Las tarjetas se generan dinámicamente con JS -->
+    <div class="no-results" id="loadingMsg"><i class="fas fa-spinner fa-pulse"></i> Cargando avifauna...</div>
+</div>
+
+<footer class="footer">
+    <p id="footer-text">© 2026 Colegio Biffi La Salle · Guía Digital de Avifauna · Inspirado en la naturaleza y la ciencia ciudadana</p>
+</footer>
+
+<!-- Modal detalle -->
+<div id="birdModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div id="modalBody">
+            <!-- contenido dinámico -->
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---- BASE DE DATOS DE AVES (avifauna local) 16 especies ilustrativas con datos realistas ----
+    const birdsData = [
+        { id: 1, nombre: "Colibrí Común", nombre_en: "Rufous-tailed Hummingbird", nombre_fr: "Colibri à queue rousse", scientifico: "Amazilia tzacatl", habitat: "bosque", habitatLabel: "Bosque húmedo", descripcion: "Pequeño y vibrante, se alimenta de néctar, frecuenta jardines floridos y bordes de bosque.", descripcion_en: "Tiny and vibrant, feeds on nectar, frequents flowery gardens and forest edges.", descripcion_fr: "Petit et vibrant, se nourrit de nectar, fréquente les jardins fleuris et les lisières.", popular: true, imagen: "https://images.unsplash.com/photo-1444464666168-49d633b86797?w=600&auto=format" },
+        { id: 2, nombre: "Tangara Azulada", nombre_en: "Blue-gray Tanager", nombre_fr: "Tangara bleu-gris", scientifico: "Thraupis episcopus", habitat: "jardin", habitatLabel: "Jardines y zonas urbanas", descripcion: "Aves sociales de plumaje azul suave. Común en comederos y áreas abiertas del colegio.", descripcion_en: "Social birds with soft blue plumage. Common in feeders and open school areas.", descripcion_fr: "Oiseaux sociaux au plumage bleu doux. Commun dans les mangeoires et zones ouvertes.", popular: true, imagen: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600&auto=format" },
+        { id: 3, nombre: "Garza Blanca", nombre_en: "Great Egret", nombre_fr: "Grande Aigrette", scientifico: "Ardea alba", habitat: "humedal", habitatLabel: "Humedal / Laguna", descripcion: "Elegante zancuda blanca, presente en zonas de agua dulce cercanas al campus.", descripcion_en: "Elegant white wader, present in freshwater areas near campus.", descripcion_fr: "Échassier blanc élégant, présent dans les zones d'eau douce près du campus.", popular: false, imagen: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600&auto=format" },
+        { id: 4, nombre: "Búho Café", nombre_en: "Tropical Screech Owl", nombre_fr: "Petit-duc tropical", scientifico: "Megascops choliba", habitat: "bosque", habitatLabel: "Bosque nocturno", descripcion: "Pequeño búho que anida en cavidades de árboles, activo al atardecer.", descripcion_en: "Small owl nesting in tree cavities, active at dusk.", descripcion_fr: "Petite chouette nichant dans les cavités des arbres, active au crépuscule.", popular: true, imagen: "https://images.unsplash.com/photo-1564032991486-3c76dbb59750?w=600&auto=format" },
+        { id: 5, nombre: "Pájaro Carpintero", nombre_en: "Golden-olive Woodpecker", nombre_fr: "Pic vert olive", scientifico: "Colaptes rubiginosus", habitat: "bosque", habitatLabel: "Bosque y arbolado", descripcion: "Busca insectos en troncos, su tamborileo característico resuena en el bosque escolar.", descripcion_en: "Searches for insects on logs, characteristic drumming resonates in school forest.", descripcion_fr: "Cherche les insectes sur les troncs, son tambourinement caractéristique résonne.", popular: false, imagen: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600&auto=format" },
+        { id: 6, nombre: "Tijereta Sabanera", nombre_en: "Fork-tailed Flycatcher", nombre_fr: "Tyran des savanes", scientifico: "Tyrannus savana", habitat: "jardin", habitatLabel: "Praderas abiertas", descripcion: "Cola extremadamente larga, acrobático, captura insectos en vuelo.", descripcion_en: "Extremely long tail, acrobatic, catches insects in flight.", descripcion_fr: "Queue extrêmement longue, acrobatique, capture des insectes en vol.", popular: true, imagen: "https://images.unsplash.com/photo-1591280063444-df3f8e1f0a1c?w=600&auto=format" },
+        { id: 7, nombre: "Atrapamoscas Pechiamarillo", nombre_en: "Yellow-bellied Elaenia", nombre_fr: "Élénie à ventre jaune", scientifico: "Elaenia flavogaster", habitat: "jardin", habitatLabel: "Árboles bajos", descripcion: "Activo, emite llamado nasal, común en huertos y jardines del colegio.", descripcion_en: "Active, nasal call, common in orchards and school gardens.", descripcion_fr: "Actif, appel nasal, commun dans les vergers et jardins de l'école.", popular: false, imagen: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600&auto=format" },
+        { id: 8, nombre: "Ibis Caripelado", nombre_en: "Green Ibis", nombre_fr: "Ibis vert", scientifico: "Mesembrinibis cayennensis", habitat: "humedal", habitatLabel: "Pantanos", descripcion: "Plumaje verde oscuro iridiscente, tímido, se alimenta en el lodo.", descripcion_en: "Iridescent dark green plumage, shy, feeds in mud.", descripcion_fr: "Plumage vert foncé irisé, timide, se nourrit dans la boue.", popular: false, imagen: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600&auto=format" },
+        { id: 9, nombre: "Reinita Coronada", nombre_en: "Golden-crowned Warbler", nombre_fr: "Paruline à couronne dorée", scientifico: "Basileuterus culicivorus", habitat: "bosque", habitatLabel: "Sotobosque", descripcion: "Pequeña y energética, busca insectos entre hojarasca.", descripcion_en: "Small and energetic, searches for insects among leaf litter.", descripcion_fr: "Petite et énergique, cherche les insectes dans la litière de feuilles.", popular: true, imagen: "https://images.unsplash.com/photo-1444464666168-49d633b86797?w=600&auto=format" },
+        { id: 10, nombre: "Martín Pescador Verde", nombre_en: "Green Kingfisher", nombre_fr: "Martin-pêcheur vert", scientifico: "Chloroceryle americana", habitat: "humedal", habitatLabel: "Ríos y lagunas", descripcion: "Se lanza al agua para pescar, posee un pico largo y puntiagudo.", descripcion_en: "Dives into water to fish, has a long pointed beak.", descripcion_fr: "Plonge dans l'eau pour pêcher, possède un long bec pointu.", popular: false, imagen: "https://images.unsplash.com/photo-1564032991486-3c76dbb59750?w=600&auto=format" },
+        { id: 11, nombre: "Chipe de los Cerros", nombre_en: "Tennessee Warbler", nombre_fr: "Paruline obscure", scientifico: "Leiothlypis peregrina", habitat: "bosque", habitatLabel: "Bosque montano", descripcion: "Migratoria, con plumaje verde oliva, se alimenta de pequeños insectos.", descripcion_en: "Migratory, olive-green plumage, feeds on small insects.", descripcion_fr: "Migratrice, plumage vert olive, se nourrit de petits insectes.", popular: false, imagen: "https://images.unsplash.com/photo-1444464666168-49d633b86797?w=600&auto=format" },
+        { id: 12, nombre: "Paloma Collareja", nombre_en: "Eared Dove", nombre_fr: "Colombe oreillarde", scientifico: "Zenaida auriculata", habitat: "jardin", habitatLabel: "Zonas abiertas", descripcion: "Muy adaptable, se posa en cables y áreas deportivas del colegio.", descripcion_en: "Highly adaptable, perches on wires and school sports areas.", descripcion_fr: "Très adaptable, se perche sur les fils et les espaces sportifs.", popular: true, imagen: "https://images.unsplash.com/photo-1591280063444-df3f8e1f0a1c?w=600&auto=format" },
+        { id: 13, nombre: "Cachirla Chica", nombre_en: "Yellowish Pipit", nombre_fr: "Pipit jaunâtre", scientifico: "Anthus lutescens", habitat: "jardin", habitatLabel: "Pastizales", descripcion: "Anda por el suelo, coletazo frecuente, se alimenta de semillas.", descripcion_en: "Walks on ground, frequent tail-wagging, feeds on seeds.", descripcion_fr: "Marche sur le sol, hochements de queue fréquents, se nourrit de graines.", popular: false, imagen: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600&auto=format" },
+        { id: 14, nombre: "Gavilán Caminero", nombre_en: "Roadside Hawk", nombre_fr: "Buse de cheminée", scientifico: "Rupornis magnirostris", habitat: "bosque", habitatLabel: "Bordes de bosque", descripcion: "Rapaz mediana que caza pequeños roedores y reptiles cerca de zonas abiertas.", descripcion_en: "Medium-sized raptor hunting small rodents near open areas.", descripcion_fr: "Rapace de taille moyenne chassant les petits rongeurs près des zones ouvertes.", popular: true, imagen: "https://images.unsplash.com/photo-1564032991486-3c76dbb59750?w=600&auto=format" },
+        { id: 15, nombre: "Perico Frentirrojo", nombre_en: "Red-fronted Parakeet", nombre_fr: "Perruche à front rouge", scientifico: "Aratinga wagleri", habitat: "bosque", habitatLabel: "Bosque tropical", descripcion: "Colorido y ruidoso, vuela en bandadas audibles en las mañanas.", descripcion_en: "Colorful and noisy, flies in audible flocks in the mornings.", descripcion_fr: "Coloré et bruyant, vole en bandes audibles le matin.", popular: true, imagen: "https://images.unsplash.com/photo-1591280063444-df3f8e1f0a1c?w=600&auto=format" },
+        { id: 16, nombre: "Zorzal Colorado", nombre_en: "Clay-colored Thrush", nombre_fr: "Merle fauve", scientifico: "Turdus grayi", habitat: "jardin", habitatLabel: "Jardines", descripcion: "Canto melódico, omnívoro, muy visto en los patios del colegio.", descripcion_en: "Melodious song, omnivorous, very seen in schoolyards.", descripcion_fr: "Chant mélodieux, omnivore, très observé dans les cours d'école.", popular: false, imagen: "https://images.unsplash.com/photo-1444464666168-49d633b86797?w=600&auto=format" }
+    ];
+
+    // Mejorar imágenes placeholder con variedad (imágenes unsplash de aves)
+    // Asignar imágenes más realistas a las que tienen repetidas: usamos un set variado manual pero mantenemos coherencia visual
+    const imageOverrides = {
+        3: "https://images.unsplash.com/photo-1591280063444-df3f8e1f0a1c?w=600&auto=format",
+        5: "https://images.unsplash.com/photo-1564032991486-3c76dbb59750?w=600&auto=format",
+        7: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600&auto=format",
+        8: "https://images.unsplash.com/photo-1444464666168-49d633b86797?w=600&auto=format",
+        10: "https://images.unsplash.com/photo-1591280063444-df3f8e1f0a1c?w=600&auto=format",
+        11: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600&auto=format",
+        13: "https://images.unsplash.com/photo-1564032991486-3c76dbb59750?w=600&auto=format",
+        16: "https://images.unsplash.com/photo-1591280063444-df3f8e1f0a1c?w=600&auto=format"
+    };
+    birdsData.forEach(b => { if(imageOverrides[b.id]) b.imagen = imageOverrides[b.id]; });
+
+    // Estados globales
+    let currentLang = 'es';
+    let currentFilter = 'all';
+
+    // DOM elements
+    const gridContainer = document.getElementById('birdsGrid');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const langEs = document.getElementById('btn-es');
+    const langEn = document.getElementById('btn-en');
+    const langFr = document.getElementById('btn-fr');
+    const modal = document.getElementById('birdModal');
+    const modalBody = document.getElementById('modalBody');
+    const closeModalSpan = document.querySelector('.close-modal');
+
+    // Funciones de traducción de textos estáticos de UI
+    const uiText = {
+        es: { filter_all: "Todos", filter_bosque: "Bosque", filter_humedal: "Humedal", filter_jardin: "Jardín", filter_popular: "Avistajes frecuentes", hero_title: "🌿 Avistamiento de Aves · Guía de Avifauna", hero_sub: "Explora la biodiversidad del Colegio Biffi La Salle Bilingual School — un santuario para observadores de aves.", badge: "Proyecto Naturalista · 42 especies registradas", footer: "© 2026 Colegio Biffi La Salle · Guía Digital de Avifauna · Inspirado en la naturaleza y la ciencia ciudadana" },
+        en: { filter_all: "All", filter_bosque: "Forest", filter_humedal: "Wetland", filter_jardin: "Garden", filter_popular: "Frequent sightings", hero_title: "🌿 Birdwatching · Avifauna Guide", hero_sub: "Explore the biodiversity of Biffi La Salle Bilingual School — a sanctuary for birdwatchers.", badge: "Naturalist Project · 42 recorded species", footer: "© 2026 Biffi La Salle School · Digital Avifauna Guide · Inspired by nature and citizen science" },
+        fr: { filter_all: "Tous", filter_bosque: "Forêt", filter_humedal: "Zone humide", filter_jardin: "Jardin", filter_popular: "Observations fréquentes", hero_title: "🌿 Observation d'oiseaux · Guide Avifaune", hero_sub: "Explorez la biodiversité du Collège Biffi La Salle Bilingual School — un sanctuaire pour ornithologues.", badge: "Projet Naturaliste · 42 espèces enregistrées", footer: "© 2026 Collège Biffi La Salle · Guide d'avifaune numérique · Inspiré par la nature et la science citoyenne" }
+    };
+
+    function updateStaticTexts() {
+        const t = uiText[currentLang];
+        document.getElementById('hero-title').innerText = t.hero_title;
+        document.getElementById('hero-subtitle').innerText = t.hero_sub;
+        document.getElementById('school-badge').innerText = t.badge;
+        document.getElementById('footer-text').innerText = t.footer;
+        document.querySelectorAll('[data-key]').forEach(el => {
+            const key = el.getAttribute('data-key');
+            if(t[key]) el.innerText = t[key];
+        });
+    }
+
+    // Renderizado de tarjetas según idioma y filtro
+    function filterBirds() {
+        let filtered = [...birdsData];
+        if(currentFilter === 'bosque') filtered = filtered.filter(b => b.habitat === 'bosque');
+        else if(currentFilter === 'humedal') filtered = filtered.filter(b => b.habitat === 'humedal');
+        else if(currentFilter === 'jardin') filtered = filtered.filter(b => b.habitat === 'jardin');
+        else if(currentFilter === 'estrellas') filtered = filtered.filter(b => b.popular === true);
+        return filtered;
+    }
+
+    function getLocalizedBird(bird) {
+        if(currentLang === 'es') return { name: bird.nombre, desc: bird.descripcion, habitatLabel: bird.habitatLabel };
+        if(currentLang === 'en') return { name: bird.nombre_en, desc: bird.descripcion_en, habitatLabel: bird.habitatLabel };
+        return { name: bird.nombre_fr, desc: bird.descripcion_fr, habitatLabel: bird.habitatLabel };
+    }
+
+    function renderGrid() {
+        const filtered = filterBirds();
+        if(filtered.length === 0) {
+            gridContainer.innerHTML = `<div class="no-results"><i class="fas fa-binoculars"></i> ${currentLang === 'es' ? 'No se encontraron aves en esta categoría.' : currentLang === 'en' ? 'No birds found in this category.' : 'Aucun oiseau trouvé dans cette catégorie.'}</div>`;
+            return;
+        }
+        let html = '';
+        filtered.forEach(bird => {
+            const loc = getLocalizedBird(bird);
+            const habitatLabelTrans = currentLang === 'es' ? bird.habitatLabel : (currentLang === 'en' ? (bird.habitat === 'bosque' ? 'Forest' : bird.habitat === 'humedal' ? 'Wetland' : 'Garden/Open') : (bird.habitat === 'bosque' ? 'Forêt' : bird.habitat === 'humedal' ? 'Zone humide' : 'Jardin'));
+            html += `
+                <div class="bird-card" data-id="${bird.id}">
+                    <div class="card-img" style="background-image: url('${bird.imagen}'); background-size: cover;">
+                        <div class="bird-badge"><i class="fas fa-map-marker-alt"></i> ${habitatLabelTrans}</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="bird-name">${loc.name}</div>
+                        <div class="bird-scientific">${bird.scientifico}</div>
+                        <div class="bird-desc">${loc.desc.length > 100 ? loc.desc.substring(0,105)+'…' : loc.desc}</div>
+                        <div class="bird-meta">
+                            <span class="bird-habitat"><i class="fas fa-leaf"></i> ${habitatLabelTrans}</span>
+                            <button class="btn-detail" data-id="${bird.id}">${currentLang === 'es' ? 'Ver detalle' : currentLang === 'en' ? 'Details' : 'Détails'} <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        gridContainer.innerHTML = html;
+        // añadir eventos a los botones detalle
+        document.querySelectorAll('.btn-detail').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = parseInt(btn.getAttribute('data-id'));
+                showModal(id);
+            });
+        });
+        document.querySelectorAll('.bird-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if(e.target.classList.contains('btn-detail')) return;
+                const id = parseInt(card.getAttribute('data-id'));
+                if(!isNaN(id)) showModal(id);
+            });
+        });
+    }
+
+    function showModal(id) {
+        const bird = birdsData.find(b => b.id === id);
+        if(!bird) return;
+        const loc = getLocalizedBird(bird);
+        const habitatLabelTrans = currentLang === 'es' ? bird.habitatLabel : (currentLang === 'en' ? (bird.habitat === 'bosque' ? 'Forest' : bird.habitat === 'humedal' ? 'Wetland' : 'Garden/Open') : (bird.habitat === 'bosque' ? 'Forêt' : bird.habitat === 'humedal' ? 'Zone humide' : 'Jardin'));
+        modalBody.innerHTML = `
+            <div style="text-align: center; margin-bottom: 0.5rem;">
+                <div style="width: 100%; height: 180px; background-image: url('${bird.imagen}'); background-size: cover; background-position: center; border-radius: 28px;"></div>
+            </div>
+            <div class="modal-bird-name">${loc.name}</div>
+            <div class="bird-scientific" style="margin-bottom: 0.8rem;">${bird.scientifico}</div>
+            <div class="modal-detail-item"><strong><i class="fas fa-feather-alt"></i> ${currentLang === 'es' ? 'Hábitat' : currentLang === 'en' ? 'Habitat' : 'Habitat'}:</strong> ${habitatLabelTrans}</div>
+            <div class="modal-detail-item"><strong><i class="fas fa-info-circle"></i> ${currentLang === 'es' ? 'Descripción' : currentLang === 'en' ? 'Description' : 'Description'}:</strong> ${loc.desc}</div>
+            <div class="modal-detail-item"><strong><i class="fas fa-star"></i> ${currentLang === 'es' ? 'Avistaje frecuente' : currentLang === 'en' ? 'Frequent sighting' : 'Observation fréquente'}:</strong> ${bird.popular ? '✅ Sí' : '❌ Ocasional'}</div>
+        `;
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() { modal.style.display = 'none'; }
+
+    // eventos idioma
+    function setLanguage(lang) {
+        currentLang = lang;
+        updateStaticTexts();
+        renderGrid();
+        document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+        if(lang === 'es') langEs.classList.add('active');
+        if(lang === 'en') langEn.classList.add('active');
+        if(lang === 'fr') langFr.classList.add('active');
+    }
+
+    // filtros eventos
+    function initFilters() {
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filterVal = btn.getAttribute('data-filter');
+                currentFilter = filterVal;
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderGrid();
+            });
+        });
+    }
+
+    // bootstrap
+    function init() {
+        initFilters();
+        setLanguage('es');
+        langEs.addEventListener('click', () => setLanguage('es'));
+        langEn.addEventListener('click', () => setLanguage('en'));
+        langFr.addEventListener('click', () => setLanguage('fr'));
+        closeModalSpan.onclick = closeModal;
+        window.onclick = (e) => { if(e.target === modal) closeModal(); };
+        renderGrid();
+    }
+
+    init();
+</script>
+</body>
+</html>
