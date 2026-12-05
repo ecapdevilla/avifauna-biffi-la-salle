@@ -1,0 +1,60 @@
+{
+  "proyecto": "Guardianes de la Avifauna 360 - Eje 4",
+  "exportadoEn": "2026-12-05T14:09:37.162Z",
+  "datos": {
+    "pre": {
+      "done": true,
+      "answer": "Forma",
+      "preference": "Imagen y esquema",
+      "correct": true,
+      "ts": "2026-12-05T14:09:30.935Z"
+    },
+    "ra": {
+      "done": true,
+      "observation": "Observé un pico corto y puntiagudo y alas ubicadas a los lados del cuerpo.",
+      "cameraUsed": false,
+      "ts": "2026-12-05T14:09:31.599Z"
+    },
+    "compare": {
+      "done": true,
+      "answer": "A y C",
+      "why": "A y C tienen pico largo y fino, B tiene pico corto y ancho.",
+      "correct": true,
+      "ts": "2026-12-05T14:09:32.245Z"
+    },
+    "sim": {
+      "done": true,
+      "prediction": "Si aumento las flores, el índice nectarívoro subirá más que el de humedal.",
+      "explanation": "Cambié agua y flores; al subir agua el índice de humedal aumentó por su peso de 0.75.",
+      "current": {
+        "flowers": 20,
+        "water": 90,
+        "vegetation": 50,
+        "nectar": 29,
+        "wetland": 80
+      },
+      "scenarioA": {
+        "flowers": 90,
+        "water": 50,
+        "vegetation": 50,
+        "nectar": 78,
+        "wetland": 50
+      },
+      "scenarioB": {
+        "flowers": 20,
+        "water": 90,
+        "vegetation": 50,
+        "nectar": 29,
+        "wetland": 80
+      },
+      "ts": "2026-12-05T14:09:34.862Z"
+    },
+    "post": {
+      "done": true,
+      "answer": "Forma del borde",
+      "reflection": "En matemáticas compararía figuras por número de lados para clasificar con un criterio claro.",
+      "correct": true,
+      "ts": "2026-12-05T14:09:36.679Z"
+    }
+  }
+}

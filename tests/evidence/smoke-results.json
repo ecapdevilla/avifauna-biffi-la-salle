@@ -1,0 +1,279 @@
+{
+  "passed": 52,
+  "failed": 0,
+  "total": 52,
+  "results": [
+    {
+      "name": "desktop home HTTP 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "desktop eje4 HTTP 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "desktop section #bienvenida",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop section #eam",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop section #laboratorio",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop section #simulador",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop section #evidencias",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop section #rubrica",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop section #equipo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop section #fuentes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop station1 saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop station2 saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop station3 correct",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop sim compare",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop sim saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop station5 saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop progress 5/5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop 5 badges earned",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop export json has data",
+      "ok": {
+        "done": true,
+        "answer": "Forma del borde",
+        "reflection": "En matemáticas compararía figuras por número de lados para clasificar con un criterio claro.",
+        "correct": true,
+        "ts": "2026-12-05T14:09:36.679Z"
+      },
+      "detail": ""
+    },
+    {
+      "name": "desktop persistence after reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop reset works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop ra.html HTTP 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "desktop ra title",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop ra marker exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop ra fallback button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop no critical console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile home HTTP 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "mobile eje4 HTTP 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "mobile section #bienvenida",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile section #eam",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile section #laboratorio",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile section #simulador",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile section #evidencias",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile section #rubrica",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile section #equipo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile section #fuentes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile station1 saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile station2 saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile station3 correct",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile sim compare",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile sim saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile station5 saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile progress 5/5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile 5 badges earned",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile export json has data",
+      "ok": {
+        "done": true,
+        "answer": "Forma del borde",
+        "reflection": "En matemáticas compararía figuras por número de lados para clasificar con un criterio claro.",
+        "correct": true,
+        "ts": "2026-12-05T14:10:06.233Z"
+      },
+      "detail": ""
+    },
+    {
+      "name": "mobile persistence after reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile reset works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile ra.html HTTP 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "mobile ra title",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile ra marker exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile ra fallback button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile no critical console errors",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

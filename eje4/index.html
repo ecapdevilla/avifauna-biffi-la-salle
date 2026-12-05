@@ -183,6 +183,7 @@ footer ul{margin:0;padding-left:18px}
     <a href="#evidencias">Evidencias</a>
     <a href="#rubrica">Rúbrica</a>
     <a href="#equipo">Equipo</a>
+    <a href="#evidencias-tecnicas">QA y guía</a>
     <a href="#fuentes">Fuentes</a>
   </div>
 </nav>
@@ -606,6 +607,126 @@ footer ul{margin:0;padding-left:18px}
     </div>
   </section>
 
+
+  <!-- GALERIA EVIDENCIAS TECNICAS / QR / INSTRUCCIONES -->
+  <section id="evidencias-tecnicas" class="section-card">
+    <div class="section-head">
+      <span class="kicker">Cierre técnico</span>
+      <h2>Evidencias técnicas y guía de uso</h2>
+      <p>Galería de capturas reales de prueba (Playwright), acceso por QR a la escena RA e instrucciones para docente y estudiantes. Esta sección permite incorporar posteriormente evidencias reales de colaboración y retroalimentación.</p>
+    </div>
+
+    <div class="grid grid-2" style="align-items:start">
+      <div class="card">
+        <h3>Código QR — Escena RA (Hiro)</h3>
+        <p>Escanea el código para abrir la escena de realidad aumentada en un dispositivo con cámara. Requiere HTTPS y el marcador Hiro.</p>
+        <img id="qrRA" alt="Código QR para abrir la escena de realidad aumentada" width="220" height="220" style="width:220px;height:220px;border:1px solid #d8e4d6;border-radius:12px;background:#fff;margin:12px 0" src="">
+        <p class="muted">URL destino: <a id="qrLink" href="ra.html">ra.html</a></p>
+        <p class="muted" style="font-size:.84rem">Si el QR no carga (sin conexión al generador), usa el enlace directo o abre <code>/eje4/ra.html</code>.</p>
+      </div>
+      <div class="card">
+        <h3>Estado de validación</h3>
+        <p><span class="status-pill status-ok">Automatizada: aprobada</span> Pruebas funcionales Playwright desktop/móvil (52/52).</p>
+        <p style="margin-top:8px"><span class="status-pill status-manual">Física RA: pendiente</span> La detección de marcador con cámara real requiere validación humana en dispositivo.</p>
+        <p style="margin-top:8px"><span class="status-pill status-pending">Pilotaje: pendiente</span> Aplicación con estudiantes y retroalimentación docente no ejecutadas (no inventadas).</p>
+        <div class="note-box" style="margin-top:12px"><strong>Transparencia:</strong> este webfolio no incluye resultados de aprendizaje ni actas ficticias. Los espacios siguientes permiten incorporar evidencia real cuando exista.</div>
+      </div>
+    </div>
+
+    <h3 class="serif" style="margin-top:28px;color:#1f4538;font-size:1.6rem">Instrucciones para el docente</h3>
+    <div class="card">
+      <ol style="margin:0;padding-left:20px;color:#3f5a50">
+        <li><strong>Antes:</strong> revise la sección Diseño EAM y la rúbrica. Prepare el marcador Hiro impreso y verifique conexión/cámara en los dispositivos.</li>
+        <li><strong>Diagnóstico (Est. 1):</strong> pida al estudiante justificar el criterio (no solo elegir). Registre nivel de ayuda.</li>
+        <li><strong>RA (Est. 2):</strong> abra <code>eje4/ra.html</code>, permita cámara y apunte al marcador Hiro. Si falla, use el apoyo 2D y registre la limitación.</li>
+        <li><strong>Comparación (Est. 3):</strong> promueva la verbalización del atributo ("¿qué se parece?, ¿qué cambia?").</li>
+        <li><strong>Simulador (Est. 4):</strong> exija predicción antes de mover variables; pida comparar escenario A/B y explicar el efecto.</li>
+        <li><strong>Transferencia (Est. 5):</strong> solicite un ejemplo en otra asignatura. Cierre con reflexión metacognitiva.</li>
+        <li><strong>Evaluación:</strong> aplique rúbrica inicial/final equivalente (4 dimensiones, 1–3) y registre ayudas. No use el progreso del webfolio como calificación automática.</li>
+        <li><strong>Evidencia:</strong> descargue la bitácora JSON y guarde capturas/actas reales en la carpeta de evidencias.</li>
+      </ol>
+    </div>
+
+    <h3 class="serif" style="margin-top:28px;color:#1f4538;font-size:1.6rem">Instrucciones para estudiantes</h3>
+    <div class="card">
+      <ol style="margin:0;padding-left:20px;color:#3f5a50">
+        <li>Ingresa al webfolio y pulsa <strong>Iniciar misión</strong>.</li>
+        <li>En cada estación lee la instrucción, observa con calma y responde con un criterio claro.</li>
+        <li>En la RA, permite la cámara y apunta al marcador Hiro. Si no funciona, usa el esquema de apoyo y cuéntaselo a tu docente.</li>
+        <li>En el simulador, primero escribe tu predicción, luego cambia una sola variable y compara los resultados.</li>
+        <li>Al final, descarga tu bitácora JSON y comparte la reflexión con tu docente.</li>
+      </ol>
+    </div>
+
+    <h3 class="serif" style="margin-top:28px;color:#1f4538;font-size:1.6rem">Galería de evidencias técnicas (Playwright)</h3>
+    <p class="muted">Capturas reales generadas por pruebas automatizadas (desktop y móvil). Cada tarjeta incluye referencia y reflexión.</p>
+    <div class="grid grid-2" style="margin-top:14px">
+      <figure class="card" style="margin:0">
+        <img src="../tests/evidence/desktop-eje4-hero.png" alt="Captura desktop del hero del webfolio Eje 4" loading="lazy" style="border-radius:10px;border:1px solid #dbe6d9">
+        <figcaption style="margin-top:10px;font-size:.9rem;color:#445a52">
+          <strong>Desktop — Inicio webfolio.</strong> Muestra hero, navegación y CTA.
+          <dl><dt>Referencia</dt><dd>Smoke Playwright desktop (2026-12-05).</dd><dt>Autodiagnóstico</dt><dd>Verificar legibilidad y contraste en pantallas grandes.</dd><dt>Mejora</dt><dd>Optimizar peso de imagen hero si se requiere rendimiento.</dd><dt>Reflexión</dt><dd>El primer pantallazo comunica propósito y ruta de uso.</dd></dl>
+        </figcaption>
+      </figure>
+      <figure class="card" style="margin:0">
+        <img src="../tests/evidence/mobile-eje4-hero.png" alt="Captura móvil del hero del webfolio Eje 4" loading="lazy" style="border-radius:10px;border:1px solid #dbe6d9">
+        <figcaption style="margin-top:10px;font-size:.9rem;color:#445a52">
+          <strong>Móvil — Inicio webfolio.</strong> Navegación y CTA en viewport móvil.
+          <dl><dt>Referencia</dt><dd>Smoke Playwright iPhone 13 (2026-12-05).</dd><dt>Autodiagnóstico</dt><dd>Comprobar tap targets y scroll.</dd><dt>Mejora</dt><dd>Ajustar tamaños si se detectan cortes en dispositivos pequeños.</dd><dt>Reflexión</dt><dd>La experiencia debe ser usable en aula con celular.</dd></dl>
+        </figcaption>
+      </figure>
+      <figure class="card" style="margin:0">
+        <img src="../tests/evidence/desktop-eje4-sim.png" alt="Captura desktop del simulador de hábitat" loading="lazy" style="border-radius:10px;border:1px solid #dbe6d9">
+        <figcaption style="margin-top:10px;font-size:.9rem;color:#445a52">
+          <strong>Desktop — Simulador.</strong> Predicción, sliders, escenarios A/B y feedback.
+          <dl><dt>Referencia</dt><dd>Smoke Playwright desktop (2026-12-05).</dd><dt>Autodiagnóstico</dt><dd>Confirmar que el estudiante compare antes de concluir.</dd><dt>Mejora</dt><dd>Agregar más variables solo si no aumenta carga cognitiva.</dd><dt>Reflexión</dt><dd>El simulador hace visible el efecto de una decisión.</dd></dl>
+        </figcaption>
+      </figure>
+      <figure class="card" style="margin:0">
+        <img src="../tests/evidence/mobile-eje4-sim.png" alt="Captura móvil del simulador de hábitat" loading="lazy" style="border-radius:10px;border:1px solid #dbe6d9">
+        <figcaption style="margin-top:10px;font-size:.9rem;color:#445a52">
+          <strong>Móvil — Simulador.</strong> Controles y resultados en pantalla pequeña.
+          <dl><dt>Referencia</dt><dd>Smoke Playwright iPhone 13 (2026-12-05).</dd><dt>Autodiagnóstico</dt><dd>Validar legibilidad de métricas.</dd><dt>Mejora</dt><dd>Revisar en dispositivo real para tacto fino.</dd><dt>Reflexión</dt><dd>La comparación A/B favorece la argumentación.</dd></dl>
+        </figcaption>
+      </figure>
+      <figure class="card" style="margin:0">
+        <img src="../tests/evidence/desktop-ra.png" alt="Captura desktop de la página de realidad aumentada" loading="lazy" style="border-radius:10px;border:1px solid #dbe6d9">
+        <figcaption style="margin-top:10px;font-size:.9rem;color:#445a52">
+          <strong>Desktop — Escena RA.</strong> Carga de visor AR.js con marcador Hiro e instrucciones.
+          <dl><dt>Referencia</dt><dd>Smoke Playwright desktop (2026-12-05).</dd><dt>Autodiagnóstico</dt><dd>La cámara/marker requieren prueba física.</dd><dt>Mejora</dt><dd>Realizar test en móvil real con Hiro impreso.</dd><dt>Reflexión</dt><dd>La RA apoya observación espacial, no reemplaza mediación.</dd></dl>
+        </figcaption>
+      </figure>
+      <figure class="card" style="margin:0">
+        <img src="../tests/evidence/mobile-ra.png" alt="Captura móvil de la página de realidad aumentada" loading="lazy" style="border-radius:10px;border:1px solid #dbe6d9">
+        <figcaption style="margin-top:10px;font-size:.9rem;color:#445a52">
+          <strong>Móvil — Escena RA.</strong> Vista móvil con instrucciones y fallback.
+          <dl><dt>Referencia</dt><dd>Smoke Playwright iPhone 13 (2026-12-05).</dd><dt>Autodiagnóstico</dt><dd>Confirmar permisos de cámara en navegador real.</dd><dt>Mejora</dt><dd>Registrar evidencia en campo (foto/video) cuando se haga la prueba.</dd><dt>Reflexión</dt><dd>La alternativa 2D evita bloqueo cuando no hay cámara.</dd></dl>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3 class="serif" style="margin-top:28px;color:#1f4538;font-size:1.6rem">Evidencias reales de colaboración y retroalimentación (incorporación posterior)</h3>
+    <div class="card">
+      <p>Este espacio queda habilitado para registrar evidencia real cuando exista. No se incluyen datos ficticios.</p>
+      <div class="grid grid-2">
+        <div>
+          <label for="colabNotes">Registro de colaboración (actas, acuerdos, roles ratificados, fechas reales)</label>
+          <textarea id="colabNotes" rows="4" placeholder="Pegue aquí enlaces o resumen verificable de actas/reuniones reales..."></textarea>
+        </div>
+        <div>
+          <label for="feedbackNotes">Retroalimentación docente/pares (real)</label>
+          <textarea id="feedbackNotes" rows="4" placeholder="Pegue aquí retroalimentación real recibida..."></textarea>
+        </div>
+      </div>
+      <label for="pilotNotes">Pilotaje/aplicación con estudiantes (real, si aplica)</label>
+      <textarea id="pilotNotes" rows="3" placeholder="Registre fecha, contexto y evidencia real. No inventar resultados."></textarea>
+      <div class="actions-row">
+        <button class="btn btn-small" id="saveEvidenceNotes" type="button">Guardar notas locales</button>
+        <span id="evidenceNotesOut" class="muted" aria-live="polite"></span>
+      </div>
+      <p class="muted" style="margin-top:10px">Las notas se guardan solo en este navegador (localStorage). Para evidencia formal, anexar archivos/actas en el repositorio o carpeta de documentación.</p>
+    </div>
+  </section>
   <!-- RUBRICA -->
   <section id="rubrica" class="section-card">
     <div class="section-head">
@@ -981,6 +1102,35 @@ footer ul{margin:0;padding-left:18px}
   calcSim();
   renderScenarios();
   render();
+})();
+</script>
+
+<script>
+(function(){
+  // QR for RA (uses current origin so it works in preview/production)
+  var qrImg = document.getElementById('qrRA');
+  var qrLink = document.getElementById('qrLink');
+  if(qrImg && qrLink){
+    var raUrl = window.location.origin + window.location.pathname.replace(/\/eje4\/.*$/,'/eje4/ra.html');
+    if(window.location.protocol === 'file:') { raUrl = 'https://aves-guardianes-preview.vercel.app/eje4/ra.html'; }
+    qrLink.href = raUrl;
+    qrLink.textContent = raUrl;
+    qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=' + encodeURIComponent(raUrl);
+  }
+  // Save/restore real evidence notes (local only)
+  var key = 'avifauna360_eje4_notes_v1';
+  var ids = ['colabNotes','feedbackNotes','pilotNotes'];
+  function loadNotes(){
+    try{ var d = JSON.parse(localStorage.getItem(key)||'{}'); ids.forEach(function(id){ var el=document.getElementById(id); if(el && d[id]) el.value=d[id]; }); }catch(e){}
+  }
+  function saveNotes(){
+    var d={}; ids.forEach(function(id){ var el=document.getElementById(id); if(el) d[id]=el.value; });
+    localStorage.setItem(key, JSON.stringify(d));
+    var out=document.getElementById('evidenceNotesOut'); if(out){ out.textContent='Notas guardadas localmente.'; setTimeout(function(){ out.textContent=''; }, 2500); }
+  }
+  var btn = document.getElementById('saveEvidenceNotes');
+  if(btn) btn.addEventListener('click', saveNotes);
+  loadNotes();
 })();
 </script>
 </body>
