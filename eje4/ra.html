@@ -1,1 +1,185 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Escena RA: anatomía del ave</title><script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script><script src="https://raw.githack.com/AR-js-org/AR.js/3.4.7/aframe/build/aframe-ar.js"></script><style>body{margin:0;font:16px system-ui}aside{position:fixed;top:0;left:0;right:0;z-index:10;background:#153c30;color:white;padding:12px}a{color:white}p{margin:5px 0}</style></head><body><aside><a href="./">← Volver al Webfolio</a><p>Permite la cámara y apunta al marcador Hiro impreso. Identifica cuerpo, cabeza, alas y pico. <a href="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/hiro.png" target="_blank" rel="noopener">Marcador</a></p><p id="status" role="status">Buscando marcador. Si no aparece, revisa permiso y conexión.</p></aside><a-scene embedded vr-mode-ui="enabled:false" arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono;" renderer="alpha:true; antialias:true"><a-marker preset="hiro" id="marker"><a-entity position="0 0.3 0"><a-sphere color="#537b54" radius=".45" scale="1.25 .7 .8"></a-sphere><a-sphere position=".45 .25 0" color="#6ca36a" radius=".22"></a-sphere><a-cone position=".79 .25 0" rotation="0 0 -90" radius-bottom=".1" radius-top="0" height=".28" color="#efb740"></a-cone><a-sphere position=".51 .30 .18" radius=".035" color="#111"></a-sphere><a-sphere position="-.1 .08 .42" scale=".65 .12 .35" color="#2d5940"></a-sphere><a-sphere position="-.1 .08 -.42" scale=".65 .12 .35" color="#2d5940"></a-sphere><a-cone position="-.65 .03 0" rotation="0 0 90" radius-bottom=".21" height=".55" color="#426a47"></a-cone><a-cylinder position="-.1 -.34 .12" radius=".035" height=".27" color="#d38d3e"></a-cylinder><a-cylinder position="-.1 -.34 -.12" radius=".035" height=".27" color="#d38d3e"></a-cylinder></a-entity></a-marker><a-entity camera></a-entity></a-scene><script>const marker=document.querySelector('#marker');marker.addEventListener('markerFound',()=>document.querySelector('#status').textContent='Marcador detectado: observa el modelo desde otro ángulo.');marker.addEventListener('markerLost',()=>document.querySelector('#status').textContent='Marcador perdido: vuelve a apuntar.');</script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Escena de realidad aumentada con AR.js y marcador Hiro para observar un modelo esquemático de ave.">
+  <title>Escena RA · Guardián del Pico | Avifauna 360°</title>
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.7/aframe/build/aframe-ar.js"></script>
+  <style>
+    :root{--ink:#17382e;--forest:#1f5f43;--cream:#f6f4ec;--gold:#e3b34a;--line:#d8e3d7;}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Source Sans 3",system-ui,-apple-system,Segoe UI,sans-serif;background:#0f1f19;color:#fff;overflow:hidden}
+    .topbar{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(18,59,48,.94);backdrop-filter:blur(6px);color:#fff;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+    .topbar a{color:#f3e7a8}
+    .topbar .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+    .topbar h1{font-size:1rem;margin:0;font-weight:700}
+    .topbar p{margin:6px 0 0;font-size:.9rem;color:#e7efe9;line-height:1.45}
+    .status{margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.1);font-size:.88rem}
+    .status.ok{background:rgba(70,160,110,.25)}
+    .status.warn{background:rgba(227,179,74,.22)}
+    .status.err{background:rgba(200,80,70,.22)}
+    .panel{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;background:rgba(255,253,248,.96);color:var(--ink);border-radius:14px;padding:14px 16px;max-width:720px;box-shadow:0 10px 30px rgba(0,0,0,.25);border:1px solid #dbe6d9}
+    .panel h2{margin:0 0 6px;font-size:1rem;color:#1a4336}
+    .panel ul{margin:6px 0 0;padding-left:18px}
+    .panel li{margin:4px 0;font-size:.88rem;color:#3f5a50}
+    .btn{display:inline-block;background:#1f5f43;color:#fff;padding:9px 12px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.88rem;border:0;cursor:pointer}
+    .btn-alt{background:#eef4ea;color:#1f5f43;border:1px solid #bfd0bf}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    #fallback{display:none;position:fixed;inset:70px 12px 12px 12px;z-index:15;background:#f6f4ec;color:#17382e;border-radius:16px;padding:20px;overflow:auto}
+    #fallback.show{display:block}
+    #fallback h2{margin-top:0;color:#1a4336}
+    .fallback-figure{background:#f7f9f5;border:1px solid #d8e4d6;border-radius:12px;padding:14px;max-width:720px}
+    .fallback-figure svg{width:100%;height:auto;display:block}
+    .note{background:#f3f7f1;border-left:5px solid #7fa87a;padding:10px 12px;border-radius:0 8px 8px 0;margin:10px 0;color:#3f5a50;font-size:.92rem}
+    @media (max-width:700px){.panel{max-height:38vh;overflow:auto} .topbar p{font-size:.84rem}}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="row">
+      <h1>Escena de Realidad Aumentada (AR.js + marcador Hiro)</h1>
+      <a href="./index.html">← Volver al webfolio</a>
+    </div>
+    <p>Permite la cámara y apunta al marcador Hiro impreso o en otra pantalla. Esta es una escena de <strong>realidad aumentada</strong>: el modelo se superpone sobre el marcador detectado por la cámara.</p>
+    <div id="status" class="status" role="status" aria-live="polite">Cargando escena AR... Si el navegador solicita permiso de cámara, acéptalo.</div>
+  </div>
+
+  <div class="panel" id="instructions">
+    <h2>Cómo usarla</h2>
+    <ul>
+      <li>Abre esta página en <strong>HTTPS</strong> o en <strong>localhost</strong> (no desde archivo local).</li>
+      <li>Permite el acceso a la cámara cuando el navegador lo pida.</li>
+      <li>Apunta la cámara al <a href="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/hiro.png" target="_blank" rel="noopener">marcador Hiro</a>.</li>
+      <li>Cuando el marcador sea detectado, aparecerá el ave esquemática 3D sobre él.</li>
+    </ul>
+    <div class="actions">
+      <a class="btn" href="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/hiro.png" target="_blank" rel="noopener">Abrir marcador Hiro</a>
+      <button class="btn btn-alt" id="showFallback" type="button">Ver apoyo 2D (sin cámara)</button>
+    </div>
+  </div>
+
+  <div id="fallback" aria-label="Apoyo visual sin cámara">
+    <h2>Apoyo visual 2D (no es realidad aumentada)</h2>
+    <div class="note">Este esquema se muestra solo como alternativa cuando no es posible usar la cámara o el marcador. No reemplaza la evidencia de la escena AR.</div>
+    <div class="fallback-figure">
+      <svg viewBox="0 0 420 220" role="img" aria-label="Esquema de ave con partes etiquetadas">
+        <rect width="420" height="220" fill="#f7f9f5" rx="8"/>
+        <ellipse cx="185" cy="112" rx="92" ry="48" fill="#5f8f63"/>
+        <circle cx="270" cy="82" r="30" fill="#79aa78"/>
+        <polygon points="298,78 360,86 298,98" fill="#e3b34a"/>
+        <circle cx="282" cy="76" r="4" fill="#1f2f2a"/>
+        <ellipse cx="155" cy="120" rx="52" ry="18" fill="#3f6f54" opacity=".9"/>
+        <polygon points="95,112 30,100 30,142" fill="#4f7a58"/>
+        <line x1="165" y1="158" x2="165" y2="190" stroke="#c98a3b" stroke-width="5" stroke-linecap="round"/>
+        <line x1="195" y1="158" x2="195" y2="190" stroke="#c98a3b" stroke-width="5" stroke-linecap="round"/>
+        <line x1="155" y1="190" x2="175" y2="190" stroke="#c98a3b" stroke-width="4" stroke-linecap="round"/>
+        <line x1="185" y1="190" x2="205" y2="190" stroke="#c98a3b" stroke-width="4" stroke-linecap="round"/>
+        <text x="340" y="70" font-size="13" fill="#35564a" font-family="Source Sans 3,sans-serif">Pico</text>
+        <text x="286" y="44" font-size="13" fill="#35564a" font-family="Source Sans 3,sans-serif">Cabeza</text>
+        <text x="126" y="106" font-size="13" fill="#35564a" font-family="Source Sans 3,sans-serif">Ala</text>
+        <text x="178" y="118" font-size="13" fill="#f4f8f2" font-family="Source Sans 3,sans-serif">Cuerpo</text>
+        <text x="20" y="92" font-size="13" fill="#35564a" font-family="Source Sans 3,sans-serif">Cola</text>
+        <text x="210" y="200" font-size="13" fill="#35564a" font-family="Source Sans 3,sans-serif">Patas</text>
+      </svg>
+    </div>
+    <p style="margin-top:12px"><button class="btn" id="hideFallback" type="button">Volver a la cámara / RA</button></p>
+  </div>
+
+  <a-scene
+    embedded
+    vr-mode-ui="enabled: false"
+    renderer="antialias: true; alpha: true; colorManagement: true"
+    arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono; maxDetectionRate: 30;"
+    style="min-height:100vh;">
+    <a-assets></a-assets>
+    <a-marker preset="hiro" id="marker" emitevents="true">
+      <a-entity id="birdModel" position="0 0.45 0" rotation="0 0 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 9000; easing: linear">
+        <!-- cuerpo -->
+        <a-sphere position="0 0 0" radius="0.45" scale="1.25 0.75 0.85" color="#5f8f63" material="roughness:0.8"></a-sphere>
+        <!-- cabeza -->
+        <a-sphere position="0.52 0.24 0" radius="0.22" color="#79aa78" material="roughness:0.8"></a-sphere>
+        <!-- ojo -->
+        <a-sphere position="0.63 0.30 0.14" radius="0.035" color="#1f2f2a"></a-sphere>
+        <a-sphere position="0.63 0.30 -0.14" radius="0.035" color="#1f2f2a"></a-sphere>
+        <!-- pico -->
+        <a-cone position="0.82 0.24 0" rotation="0 0 -90" radius-bottom="0.10" radius-top="0.01" height="0.30" color="#e3b34a" material="roughness:0.6"></a-cone>
+        <!-- ala izquierda -->
+        <a-entity position="-0.05 0.05 0.46" rotation="15 20 0">
+          <a-sphere radius="0.30" scale="1.2 0.18 0.55" color="#3f6f54"></a-sphere>
+        </a-entity>
+        <!-- ala derecha -->
+        <a-entity position="-0.05 0.05 -0.46" rotation="-15 -20 0">
+          <a-sphere radius="0.30" scale="1.2 0.18 0.55" color="#3f6f54"></a-sphere>
+        </a-entity>
+        <!-- cola -->
+        <a-cone position="-0.72 0.02 0" rotation="0 0 90" radius-bottom="0.24" radius-top="0.04" height="0.55" color="#4f7a58" material="roughness:0.8"></a-cone>
+        <!-- patas -->
+        <a-cylinder position="-0.05 -0.40 0.14" radius="0.03" height="0.28" color="#c98a3b"></a-cylinder>
+        <a-cylinder position="-0.05 -0.40 -0.14" radius="0.03" height="0.28" color="#c98a3b"></a-cylinder>
+        <!-- etiqueta flotante -->
+        <a-text value="Ave esquematica" position="-0.35 0.85 0" align="center" color="#FFF8D8" width="2.2"></a-text>
+      </a-entity>
+      <!-- base de referencia sobre marcador -->
+      <a-ring rotation="-90 0 0" radius-inner="0.42" radius-outer="0.48" color="#e3b34a" material="opacity:0.7; transparent:true"></a-ring>
+    </a-marker>
+    <a-entity camera></a-entity>
+  </a-scene>
+
+  <script>
+    (function(){
+      const status = document.getElementById('status');
+      const marker = document.getElementById('marker');
+      const fallback = document.getElementById('fallback');
+      const showFallback = document.getElementById('showFallback');
+      const hideFallback = document.getElementById('hideFallback');
+
+      function setStatus(msg, cls){
+        status.textContent = msg;
+        status.className = 'status ' + (cls || '');
+      }
+
+      // Context check
+      const isSecure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      if(!isSecure){
+        setStatus('Esta página no está en un contexto seguro. La cámara puede bloquearse. Ábrela desde HTTPS o localhost.', 'warn');
+      }
+
+      // Marker events
+      marker.addEventListener('markerFound', function(){
+        setStatus('Marcador Hiro detectado. Observa el modelo desde distintos ángulos y nombra sus partes.', 'ok');
+      });
+      marker.addEventListener('markerLost', function(){
+        setStatus('Marcador perdido. Vuelve a apuntar la cámara al marcador Hiro.', 'warn');
+      });
+
+      // Fallback controls
+      showFallback.addEventListener('click', function(){ fallback.classList.add('show'); });
+      hideFallback.addEventListener('click', function(){ fallback.classList.remove('show'); });
+
+      // Camera permission hint
+      if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+        // don't pre-request to avoid double prompt; just detect denial via timeout/scene behavior
+        setTimeout(function(){
+          if(!marker.object3D || !marker.object3D.visible){
+            // still not found; give helpful hint but don't claim error
+            if(status.className.indexOf('ok') === -1){
+              setStatus('Esperando marcador Hiro. Si no ves la cámara, revisa el permiso del navegador y recarga la página.', 'warn');
+            }
+          }
+        }, 8000);
+      } else {
+        setStatus('Este navegador no expone acceso a cámara. Usa un navegador móvil/desktop compatible o el apoyo 2D.', 'err');
+        fallback.classList.add('show');
+      }
+
+      // Surface getUserMedia errors from AR.js video if possible
+      window.addEventListener('error', function(e){
+        // generic safety: don't spam user
+      });
+    })();
+  </script>
+</body>
+</html>
